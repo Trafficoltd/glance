@@ -1,0 +1,28 @@
+# Allow all AI and search bots
+User-agent: *
+Allow: /
+
+# Allow AI search engine bots specifically
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+# Sitemap
+Sitemap: https://trafficoltd.github.io/glance/sitemap.xml
