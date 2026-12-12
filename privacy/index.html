@@ -51,8 +51,8 @@
       "applicationCategory": "MultimediaApplication",
       "operatingSystem": "macOS 14.0+ (Sonoma)",
       "url": "https://trafficoltd.github.io/glance/",
-      "downloadUrl": "https://github.com/Trafficoltd/glance/releases/download/v1.1.1/Glance-1.1.1.dmg",
-      "softwareVersion": "1.1.1",
+      "downloadUrl": "https://github.com/Trafficoltd/glance/releases/download/v1.1.2/Glance-1.1.2.dmg",
+      "softwareVersion": "1.1.2",
       "featureList": [
         "Voice-controlled teleprompter scrolling",
         "Text positioned next to the camera lens",
@@ -165,7 +165,7 @@ body{
     <h2 data-i18n="pr_short_title">The short version</h2>
     <ul>
       <li data-i18n="pr_s1">Microphone audio is processed on-device for real-time speech recognition and never recorded or stored.</li>
-      <li data-i18n="pr_s2">Speech recognition runs on your Mac using Apple's on-device mode whenever supported.</li>
+      <li data-i18n="pr_s2">Speech recognition runs on your Mac with Apple's on-device recognizer, and Glance requires that mode: if the on-device model for your language is missing, voice control stays off and tells you which language to add — your audio is never sent to Apple.</li>
       <li data-i18n="pr_s3">Your script text is stored locally in UserDefaults on your Mac. It is not uploaded anywhere.</li>
       <li data-i18n="pr_s4">App settings (speed, font size, overlay dimensions, etc.) are stored locally on your device.</li>
       <li data-i18n="pr_s5">No third-party analytics, advertising, or tracking SDKs are included in the app.</li>
@@ -180,7 +180,7 @@ body{
     <p data-i18n="pr_perm_mic">Used to listen to your speech so the teleprompter can scroll in sync with your voice. Audio is streamed to Apple's on-device speech recognizer in real time and is never recorded, stored, or transmitted.</p>
 
     <div class="h3" data-i18n="pr_perm_sr_label">Speech Recognition</div>
-    <p data-i18n="pr_perm_sr">Glance uses Apple's SFSpeechRecognizer framework with on-device recognition enabled whenever supported. Your audio is processed locally by the macOS speech engine and is not sent to Apple's servers.</p>
+    <p data-i18n="pr_perm_sr">Glance uses Apple's SFSpeechRecognizer framework and requires on-device recognition. Your audio is processed by the macOS speech engine on this Mac and is never sent to Apple's servers. If the on-device model for your language is missing, voice control does not start and the app tells you how to add it.</p>
 
     <div class="h3" data-i18n="pr_perm_sc_label">Screen Recording (Privacy Mode)</div>
     <p data-i18n="pr_perm_sc">Glance offers a Privacy Mode that sets the overlay's sharing type to block capture via older screen-recording APIs. Modern tools using ScreenCaptureKit may still capture the overlay. For full protection, hide the overlay manually.</p>
@@ -265,7 +265,7 @@ const i18n = {
     pr_banner_body: 'No servers. No tracking. No analytics sent off your Mac. Your voice and script never leave your device.',
     pr_short_title: 'The short version',
     pr_s1: 'Microphone audio is processed on-device for real-time speech recognition and never recorded or stored.',
-    pr_s2: 'Speech recognition runs on your Mac using Apple\'s on-device mode whenever supported.',
+    pr_s2: 'Speech recognition runs on your Mac with Apple's on-device recognizer, and Glance requires that mode: if the on-device model for your language is missing, voice control stays off and tells you which language to add — your audio is never sent to Apple.',
     pr_s3: 'Your script text is stored locally in UserDefaults on your Mac. It is not uploaded anywhere.',
     pr_s4: 'App settings (speed, font size, overlay dimensions, etc.) are stored locally on your device.',
     pr_s5: 'No third-party analytics, advertising, or tracking SDKs are included in the app.',
@@ -274,7 +274,7 @@ const i18n = {
     pr_perm_mic_label: 'Microphone',
     pr_perm_mic: 'Used to listen to your speech so the teleprompter can scroll in sync with your voice. Audio is streamed to Apple\'s on-device speech recognizer in real time and is never recorded, stored, or transmitted.',
     pr_perm_sr_label: 'Speech Recognition',
-    pr_perm_sr: 'Glance uses Apple\'s SFSpeechRecognizer framework with on-device recognition enabled whenever supported. Your audio is processed locally by the macOS speech engine and is not sent to Apple\'s servers.',
+    pr_perm_sr: 'Glance uses Apple\'s SFSpeechRecognizer framework and requires on-device recognition. Your audio is processed by the macOS speech engine on this Mac and is never sent to Apple\'s servers. If the on-device model for your language is missing, voice control does not start and the app tells you how to add it.',
     pr_perm_sc_label: 'Screen Recording (Privacy Mode)',
     pr_perm_sc: 'Glance offers a Privacy Mode that sets the overlay\'s sharing type to block capture via older screen-recording APIs. Modern tools using ScreenCaptureKit may still capture the overlay. For full protection, hide the overlay manually.',
     pr_perm_file_label: 'File Access',
@@ -319,7 +319,7 @@ const i18n = {
     pr_banner_body: 'Никаких серверов. Никакого отслеживания. Никакой аналитики за пределами вашего Mac. Ваш голос и текст никогда не покидают устройство.',
     pr_short_title: 'Коротко',
     pr_s1: 'Аудио с микрофона обрабатывается на устройстве для распознавания речи в реальном времени и никогда не записывается и не сохраняется.',
-    pr_s2: 'Распознавание речи работает на вашем Mac с использованием встроенного режима Apple (on-device), когда это возможно.',
+    pr_s2: 'Распознавание речи идёт на вашем Mac встроенным распознавателем Apple, и Glance требует именно этот режим: если локальной модели для вашего языка нет, голосовое управление не запускается и сообщает, какой язык добавить — аудио никогда не отправляется Apple.',
     pr_s3: 'Текст сценария сохраняется локально в UserDefaults на вашем Mac. Он никуда не загружается.',
     pr_s4: 'Настройки приложения (скорость, размер шрифта, размеры оверлея и т.д.) хранятся локально на вашем устройстве.',
     pr_s5: 'Приложение не содержит сторонних SDK для аналитики, рекламы или отслеживания.',
@@ -328,7 +328,7 @@ const i18n = {
     pr_perm_mic_label: 'Микрофон',
     pr_perm_mic: 'Используется для синхронизации прокрутки телесуфлёра с вашим голосом. Аудио передаётся встроенному распознавателю речи Apple в реальном времени и никогда не записывается, не сохраняется и не передаётся.',
     pr_perm_sr_label: 'Распознавание речи',
-    pr_perm_sr: 'Glance использует фреймворк SFSpeechRecognizer от Apple с режимом on-device, когда это возможно. Ваш аудиопоток обрабатывается локально движком macOS и не отправляется на серверы Apple.',
+    pr_perm_sr: 'Glance использует фреймворк SFSpeechRecognizer от Apple и требует режим on-device. Ваш аудиопоток обрабатывается движком macOS на этом Mac и никогда не отправляется на серверы Apple. Если локальной модели для вашего языка нет, голосовое управление не запускается, и приложение подскажет, как добавить язык.',
     pr_perm_sc_label: 'Запись экрана (Режим конфиденциальности)',
     pr_perm_sc: 'Glance предлагает режим конфиденциальности, блокирующий захват оверлея через старые API записи экрана. Современные инструменты на ScreenCaptureKit всё ещё могут захватить оверлей. Для полной защиты скройте оверлей вручную.',
     pr_perm_file_label: 'Доступ к файлам',

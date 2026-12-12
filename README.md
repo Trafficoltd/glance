@@ -21,7 +21,7 @@ without the `network.client` entitlement.
 
 ## Install
 
-1. Download `Glance-1.1.1.dmg` from
+1. Download `Glance-1.1.2.dmg` from
    [Releases](https://github.com/Trafficoltd/glance/releases/latest).
 2. Open the DMG and drag `Glance.app` to `Applications`.
 3. Launch it. macOS blocks the first launch because the build is not notarized
@@ -54,7 +54,7 @@ Glance — бесплатный телепромптер для macOS: сцен�
 камеры, прокрутка голосом с распознаванием на устройстве, календарь и музыка
 одним взглядом. Без аккаунта, подписки, телеметрии и сетевого доступа.
 
-Установка: скачайте `Glance-1.1.1.dmg` из Releases, перетащите в Applications,
+Установка: скачайте `Glance-1.1.2.dmg` из Releases, перетащите в Applications,
 при первом запуске нажмите **«Все равно открыть»**, разрешите микрофон и
 распознавание речи. Требуется macOS 14.0 (Sonoma) или новее и Apple Silicon.
 
